@@ -1,10 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, KeyboardAvoidingView, Platform, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, FlatList, KeyboardAvoidingView, Platform, SafeAreaView, Modal } from 'react-native';
 import Header from '../components/Header';
 import InputBar from '../components/InputBar';
 import MessageBubble from '../components/MessageBubble';
 import AIResponseCard from '../components/AIResponseCard';
 import IntelligentLoader from '../components/IntelligentLoader';
+import TreatmentMode from '../components/TreatmentMode';
 import { Colors } from '../constants/Colors';
 import { GlobalStyles } from '../constants/Styles';
 import { analyzeImage, AnalyzeResponse } from '../services/api';
@@ -24,6 +25,11 @@ interface Message {
 export default function MainScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  
+  // Treatment Mode State
+  const [isTreatmentMode, setIsTreatmentMode] = useState(false);
+  const [treatmentData, setTreatmentData] = useState<{ steps: string[], condition: string } | null>(null);
+
   const flatListRef = useRef<FlatList>(null);
 
   const addMessage = (msg: Omit<Message, 'id'>) => {
@@ -31,29 +37,24 @@ export default function MainScreen() {
   };
 
   const handleSendImage = async (uri: string) => {
-    // 1. Add user image message
     addMessage({
       type: 'user_image',
       imageUri: uri,
       status: 'Ready to analyze',
     });
 
-    // 2. Add loader
     setIsProcessing(true);
     addMessage({ type: 'loader' });
 
-    // 3. Call API
     try {
       const response = await analyzeImage(uri);
       
-      // Remove loader and add response
       setMessages(prev => prev.filter(m => m.type !== 'loader'));
       addMessage({
         type: 'ai_response',
         aiData: response,
       });
 
-      // 4. Save to history
       await saveCase(uri, response);
 
     } catch (error: any) {
@@ -73,7 +74,6 @@ export default function MainScreen() {
       text,
     });
 
-    // If it's just text, maybe simulate a response or prompt for image
     setIsProcessing(true);
     addMessage({ type: 'loader' });
 
@@ -85,6 +85,28 @@ export default function MainScreen() {
       });
       setIsProcessing(false);
     }, 2000);
+  };
+
+  const handleStartTreatment = (aiData: AnalyzeResponse) => {
+    const stepsList = aiData.steps.split('\n').filter(step => step.trim().length > 0);
+    setTreatmentData({
+      steps: stepsList,
+      condition: aiData.condition,
+    });
+    setIsTreatmentMode(true);
+  };
+
+  const handleCloseTreatment = () => {
+    setIsTreatmentMode(false);
+    setTreatmentData(null);
+  };
+
+  const handleUploadConfirmationImage = () => {
+    handleCloseTreatment();
+    addMessage({
+      type: 'system_error',
+      text: 'Please take a clear photo of the stabilized area to confirm treatment.',
+    });
   };
 
   const renderItem = ({ item }: { item: Message }) => {
@@ -102,6 +124,7 @@ export default function MainScreen() {
               condition={item.aiData.condition}
               confidence={item.aiData.confidence}
               steps={item.aiData.steps}
+              onStartTreatment={() => handleStartTreatment(item.aiData!)}
             />
           );
         }
@@ -146,6 +169,23 @@ export default function MainScreen() {
           disabled={isProcessing} 
         />
       </KeyboardAvoidingView>
+
+      <Modal
+        visible={isTreatmentMode}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={handleCloseTreatment}
+      >
+        {treatmentData && (
+          <TreatmentMode 
+            steps={treatmentData.steps}
+            condition={treatmentData.condition}
+            onClose={handleCloseTreatment}
+            onSaveCase={handleCloseTreatment} // Since we save on analysis, we just close here, or we could redirect to history
+            onUploadImage={handleUploadConfirmationImage}
+          />
+        )}
+      </Modal>
     </SafeAreaView>
   );
 }

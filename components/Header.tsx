@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { Colors } from '../constants/Colors';
-import { GlobalStyles } from '../constants/Styles';
+import { GlobalStyles, Spacing } from '../constants/Styles';
 
 export default function Header() {
   const router = useRouter();
@@ -28,29 +28,31 @@ export default function Header() {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.card,
-    paddingHorizontal: 20,
-    paddingTop: 50, // Safe area top
-    paddingBottom: 15,
+    paddingHorizontal: Spacing.large,
+    paddingTop: 55, // Safe area top
+    paddingBottom: Spacing.standard,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    marginBottom: Spacing.small,
+    zIndex: 10,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '800',
+    fontSize: 26,
+    fontWeight: '900',
     color: Colors.primary,
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textMuted,
-    marginTop: 2,
-    fontWeight: '500',
+    marginTop: 4,
+    fontWeight: '600',
   },
   historyButton: {
-    padding: 10,
+    padding: 12,
     backgroundColor: Colors.background,
     borderRadius: 50,
   },

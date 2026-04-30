@@ -3,7 +3,7 @@ import { View, TextInput, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Pl
 import { FontAwesome5, Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { Colors } from '../constants/Colors';
-import { GlobalStyles } from '../constants/Styles';
+import { GlobalStyles, Spacing } from '../constants/Styles';
 
 interface InputBarProps {
   onSendImage: (uri: string) => void;
@@ -52,66 +52,74 @@ export default function InputBar({ onSendImage, onSendText, disabled }: InputBar
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={[styles.container, GlobalStyles.headerShadow]}
+      style={styles.keyboardContainer}
     >
-      <View style={styles.actionRow}>
-        <TouchableOpacity style={styles.iconButton} onPress={handleCamera} disabled={disabled}>
-          <FontAwesome5 name="camera" size={20} color={disabled ? Colors.border : Colors.primary} />
-        </TouchableOpacity>
-        
-        <TouchableOpacity style={styles.iconButton} onPress={handleGallery} disabled={disabled}>
-          <FontAwesome5 name="image" size={20} color={disabled ? Colors.border : Colors.primary} />
-        </TouchableOpacity>
+      <View style={[styles.container, GlobalStyles.floatingShadow]}>
+        <View style={styles.actionRow}>
+          <TouchableOpacity style={styles.iconButton} onPress={handleCamera} disabled={disabled}>
+            <FontAwesome5 name="camera" size={18} color={disabled ? Colors.textMuted : Colors.primary} />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.iconButton} onPress={handleGallery} disabled={disabled}>
+            <FontAwesome5 name="image" size={18} color={disabled ? Colors.textMuted : Colors.primary} />
+          </TouchableOpacity>
 
-        {/* Microphone placeholder for future or visual only as per reqs */}
-        <TouchableOpacity style={styles.iconButton} disabled={disabled}>
-          <FontAwesome5 name="microphone" size={20} color={disabled ? Colors.border : Colors.primary} />
-        </TouchableOpacity>
-      </View>
+          <TouchableOpacity style={styles.iconButton} disabled={disabled}>
+            <FontAwesome5 name="microphone" size={18} color={disabled ? Colors.textMuted : Colors.primary} />
+          </TouchableOpacity>
+        </View>
 
-      <View style={styles.inputRow}>
-        <TextInput
-          style={styles.input}
-          placeholder="Type a message or symptom..."
-          placeholderTextColor={Colors.textMuted}
-          value={text}
-          onChangeText={setText}
-          editable={!disabled}
-          multiline
-        />
-        <TouchableOpacity 
-          style={[
-            styles.sendButton, 
-            (!text.trim() || disabled) && styles.sendButtonDisabled
-          ]} 
-          onPress={handleSendText}
-          disabled={!text.trim() || disabled}
-        >
-          <Ionicons name="send" size={18} color={Colors.card} />
-        </TouchableOpacity>
+        <View style={styles.inputRow}>
+          <TextInput
+            style={styles.input}
+            placeholder="Describe the injury..."
+            placeholderTextColor={Colors.textMuted}
+            value={text}
+            onChangeText={setText}
+            editable={!disabled}
+            multiline
+          />
+          <TouchableOpacity 
+            style={[
+              styles.sendButton, 
+              (!text.trim() || disabled) && styles.sendButtonDisabled
+            ]} 
+            onPress={handleSendText}
+            disabled={!text.trim() || disabled}
+          >
+            <Ionicons name="send" size={16} color={Colors.card} />
+          </TouchableOpacity>
+        </View>
       </View>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  keyboardContainer: {
+    paddingHorizontal: Spacing.standard,
+    paddingBottom: Platform.OS === 'ios' ? 30 : Spacing.standard,
+    backgroundColor: 'transparent',
+  },
   container: {
     backgroundColor: Colors.card,
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingBottom: Platform.OS === 'ios' ? 30 : 15, // Safe area bottom
+    borderRadius: 24,
+    paddingHorizontal: Spacing.standard,
+    paddingVertical: Spacing.small,
   },
   actionRow: {
     flexDirection: 'row',
-    marginBottom: 10,
-    gap: 15,
+    marginBottom: Spacing.small,
+    gap: Spacing.small,
   },
   iconButton: {
-    padding: 10,
+    padding: 12,
     backgroundColor: Colors.background,
-    borderRadius: 50,
+    borderRadius: 16,
+    width: 44,
+    height: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   inputRow: {
     flexDirection: 'row',
@@ -121,25 +129,31 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
     borderRadius: 20,
-    paddingHorizontal: 15,
+    paddingHorizontal: Spacing.standard,
     paddingTop: 12,
     paddingBottom: 12,
-    minHeight: 45,
-    maxHeight: 100,
+    minHeight: 48,
+    maxHeight: 120,
     color: Colors.text,
     fontSize: 16,
   },
   sendButton: {
     backgroundColor: Colors.primary,
-    width: 45,
-    height: 45,
-    borderRadius: 25,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 10,
-    marginBottom: 0,
+    marginLeft: Spacing.small,
+    shadowColor: Colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
   },
   sendButtonDisabled: {
     backgroundColor: Colors.border,
+    shadowOpacity: 0,
+    elevation: 0,
   },
 });

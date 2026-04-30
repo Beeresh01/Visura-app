@@ -1,16 +1,17 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { Colors } from '../constants/Colors';
-import { GlobalStyles } from '../constants/Styles';
+import { GlobalStyles, Spacing } from '../constants/Styles';
 
 interface AIResponseCardProps {
   condition: string;
   confidence: number;
   steps: string;
+  onStartTreatment?: () => void;
 }
 
-export default function AIResponseCard({ condition, confidence, steps }: AIResponseCardProps) {
+export default function AIResponseCard({ condition, confidence, steps, onStartTreatment }: AIResponseCardProps) {
   // Confidence color logic
   let confidenceColor = Colors.success;
   let confidenceText = 'High';
@@ -42,7 +43,8 @@ export default function AIResponseCard({ condition, confidence, steps }: AIRespo
 
       <View style={styles.confidenceRow}>
         <Text style={styles.confidenceLabel}>AI Confidence:</Text>
-        <View style={[styles.badge, { backgroundColor: confidenceColor + '20' }]}>
+        <View style={[styles.badge, { backgroundColor: confidenceColor + '15' }]}>
+          <View style={[styles.badgeDot, { backgroundColor: confidenceColor }]} />
           <Text style={[styles.badgeText, { color: confidenceColor }]}>
             {confidenceText} ({(confidence * 100).toFixed(0)}%)
           </Text>
@@ -73,6 +75,13 @@ export default function AIResponseCard({ condition, confidence, steps }: AIRespo
           );
         })}
       </View>
+
+      {onStartTreatment && (
+        <TouchableOpacity style={styles.startTreatmentButton} onPress={onStartTreatment}>
+          <Text style={styles.startTreatmentText}>Start Treatment</Text>
+          <FontAwesome5 name="arrow-right" size={14} color={Colors.card} />
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
@@ -80,56 +89,63 @@ export default function AIResponseCard({ condition, confidence, steps }: AIRespo
 const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.card,
-    borderRadius: 16,
-    padding: 20,
-    marginVertical: 10,
+    borderRadius: 24,
+    padding: Spacing.large,
+    marginVertical: Spacing.small,
     width: '100%',
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: Spacing.standard,
   },
   iconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: Colors.background,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 15,
+    marginRight: Spacing.standard,
   },
   titleContainer: {
     flex: 1,
   },
   titleLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: 'bold',
     color: Colors.textMuted,
-    letterSpacing: 1,
+    letterSpacing: 1.5,
     marginBottom: 4,
   },
   conditionText: {
-    fontSize: 20,
-    fontWeight: '800',
+    fontSize: 22,
+    fontWeight: '900',
     color: Colors.text,
   },
   confidenceRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: Spacing.standard,
   },
   confidenceLabel: {
     fontSize: 14,
     color: Colors.textMuted,
     marginRight: 10,
+    fontWeight: '600',
   },
   badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16, // pill style
+  },
+  badgeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    marginRight: 6,
   },
   badgeText: {
     fontSize: 12,
@@ -138,32 +154,34 @@ const styles = StyleSheet.create({
   warningBox: {
     flexDirection: 'row',
     backgroundColor: Colors.danger + '10',
-    padding: 12,
-    borderRadius: 8,
+    padding: 14,
+    borderRadius: 12,
     alignItems: 'flex-start',
-    marginBottom: 15,
+    marginBottom: Spacing.standard,
   },
   warningText: {
     color: Colors.danger,
     fontSize: 13,
-    marginLeft: 8,
+    marginLeft: 10,
     flex: 1,
     lineHeight: 18,
+    fontWeight: '500',
   },
   divider: {
     height: 1,
     backgroundColor: Colors.border,
-    marginBottom: 15,
+    marginVertical: Spacing.standard,
   },
   stepsTitle: {
     fontSize: 12,
     fontWeight: 'bold',
     color: Colors.textMuted,
-    letterSpacing: 1,
-    marginBottom: 10,
+    letterSpacing: 1.5,
+    marginBottom: Spacing.standard,
   },
   stepsContainer: {
-    gap: 8,
+    gap: 12,
+    marginBottom: Spacing.large,
   },
   stepItem: {
     flexDirection: 'row',
@@ -175,12 +193,32 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: Colors.primary,
     marginTop: 8,
-    marginRight: 10,
+    marginRight: 12,
   },
   stepText: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.text,
     lineHeight: 24,
     flex: 1,
+  },
+  startTreatmentButton: {
+    backgroundColor: Colors.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    borderRadius: 30, // pill style
+    shadowColor: Colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
+    marginTop: Spacing.small,
+  },
+  startTreatmentText: {
+    color: Colors.card,
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginRight: 10,
   },
 });

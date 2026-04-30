@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../constants/Colors';
+import { GlobalStyles } from '../constants/Styles';
 
 interface MessageBubbleProps {
   text?: string;
@@ -13,12 +15,19 @@ export default function MessageBubble({ text, imageUri, isUser, status }: Messag
   return (
     <View style={[styles.container, isUser ? styles.userContainer : styles.systemContainer]}>
       {imageUri && (
-        <View style={styles.imageWrapper}>
+        <View style={[styles.imageWrapper, GlobalStyles.cardShadow]}>
           <Image source={{ uri: imageUri }} style={styles.image} />
           {status && (
-            <View style={styles.statusBadge}>
-              <Text style={styles.statusText}>{status}</Text>
-            </View>
+            <>
+              <LinearGradient
+                colors={['transparent', 'rgba(0,0,0,0.6)']}
+                style={styles.gradient}
+              />
+              <View style={styles.statusBadge}>
+                <View style={styles.statusDot} />
+                <Text style={styles.statusText}>{status}</Text>
+              </View>
+            </>
           )}
         </View>
       )}
@@ -48,6 +57,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 20,
+    elevation: 1,
+    shadowColor: Colors.text,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
   },
   userBubble: {
     backgroundColor: Colors.primary,
@@ -70,7 +84,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   imageWrapper: {
-    borderRadius: 16,
+    borderRadius: 20,
     overflow: 'hidden',
     marginBottom: 4,
     position: 'relative',
@@ -78,21 +92,42 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   image: {
-    width: 250,
-    height: 250,
+    width: 260,
+    height: 260,
     resizeMode: 'cover',
+  },
+  gradient: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 80,
   },
   statusBadge: {
     position: 'absolute',
-    bottom: 10,
-    left: 10,
-    backgroundColor: 'rgba(26, 53, 87, 0.8)', // Primary color with opacity
+    bottom: 12,
+    left: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 12,
+    borderRadius: 20, // pill style
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  statusDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Colors.success,
+    marginRight: 6,
   },
   statusText: {
-    color: Colors.card,
+    color: Colors.text,
     fontSize: 12,
     fontWeight: 'bold',
   },
