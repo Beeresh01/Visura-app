@@ -24,7 +24,7 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   webContainer: {
     flex: 1,
-    backgroundColor: Platform.OS === 'web' ? '#e2e8f0' : undefined,
+    backgroundColor: Platform.OS === 'web' ? '#F1F5F9' : undefined,
     alignItems: Platform.OS === 'web' ? 'center' : undefined,
     justifyContent: Platform.OS === 'web' ? 'center' : undefined,
   },
@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     shadowColor: Platform.OS === 'web' ? '#000' : 'transparent',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.1,
-    shadowRadius: 20,
+    shadowOpacity: 0.05,
+    shadowRadius: 30,
     elevation: 0,
   },
 });

@@ -12,10 +12,10 @@ export default function Header() {
     <View style={[styles.container, GlobalStyles.headerShadow]}>
       <View>
         <Text style={styles.title}>VISURA</Text>
-        <Text style={styles.subtitle}>AI Assistant for First Responders</Text>
+        <Text style={styles.subtitle}>INTELLIGENT AI VISUAL DIAGNOSIS SYSTEM  </Text>
       </View>
-      <TouchableOpacity 
-        style={styles.historyButton} 
+      <TouchableOpacity
+        style={styles.historyButton}
         onPress={() => router.push('/history')}
         activeOpacity={0.7}
       >

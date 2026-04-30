@@ -9,25 +9,32 @@ export const Spacing = {
 
 export const GlobalStyles = StyleSheet.create({
   cardShadow: {
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 8 },
+    shadowColor: '#64748B', // Slate gray shadow
+    shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.08,
     shadowRadius: 24,
-    elevation: 4,
+    elevation: 8,
   },
   headerShadow: {
-    shadowColor: Colors.primary,
+    shadowColor: '#64748B',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
     shadowRadius: 16,
-    elevation: 3,
+    elevation: 4,
   },
   floatingShadow: {
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.1,
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.12,
     shadowRadius: 32,
-    elevation: 6,
+    elevation: 12,
+  },
+  glowPrimary: {
+    shadowColor: Colors.primary,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.25,
+    shadowRadius: 16,
+    elevation: 10,
   },
   borderRadius: {
     borderRadius: 16,
@@ -37,3 +44,4 @@ export const GlobalStyles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
 });
+

@@ -1,5 +1,6 @@
-import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, KeyboardAvoidingView, Platform, SafeAreaView, Modal } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { View, Text, StyleSheet, FlatList, KeyboardAvoidingView, Platform, SafeAreaView, Modal, Animated, Image } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import Header from '../components/Header';
 import InputBar from '../components/InputBar';
 import MessageBubble from '../components/MessageBubble';
@@ -22,10 +23,76 @@ interface Message {
   status?: string;
 }
 
+const AnimatedMessage = ({ item, renderContent }: { item: Message, renderContent: () => React.ReactNode }) => {
+  const slideAnim = useRef(new Animated.Value(20)).current;
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 400,
+        useNativeDriver: true,
+      }),
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 400,
+        useNativeDriver: true,
+      })
+    ]).start();
+  }, []);
+
+  return (
+    <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+      {renderContent()}
+    </Animated.View>
+  );
+};
+
+const AnimatedEmptyState = () => {
+  const floatAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    // Elegant, slow 3D floating effect
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(floatAnim, {
+          toValue: -20,
+          duration: 3000,
+          useNativeDriver: true,
+        }),
+        Animated.timing(floatAnim, {
+          toValue: 0,
+          duration: 3000,
+          useNativeDriver: true,
+        })
+      ])
+    ).start();
+  }, []);
+
+  return (
+    <View style={styles.emptyState}>
+      <Animated.View style={[styles.logoContainer, { transform: [{ translateY: floatAnim }] }]}>
+        <Image 
+          source={require('../assets/images/visura_logo_3d.png')} 
+          style={styles.logoImage} 
+        />
+        {/* Subtle shadow that reacts to the floating */}
+        <Animated.View style={[styles.logoShadow, {
+          transform: [
+            { scale: floatAnim.interpolate({ inputRange: [-20, 0], outputRange: [0.8, 1] }) }
+          ],
+          opacity: floatAnim.interpolate({ inputRange: [-20, 0], outputRange: [0.3, 0.6] })
+        }]} />
+      </Animated.View>
+    </View>
+  );
+};
+
 export default function MainScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
-  
+
   // Treatment Mode State
   const [isTreatmentMode, setIsTreatmentMode] = useState(false);
   const [treatmentData, setTreatmentData] = useState<{ steps: string[], condition: string } | null>(null);
@@ -48,7 +115,7 @@ export default function MainScreen() {
 
     try {
       const response = await analyzeImage(uri);
-      
+
       setMessages(prev => prev.filter(m => m.type !== 'loader'));
       addMessage({
         type: 'ai_response',
@@ -109,7 +176,7 @@ export default function MainScreen() {
     });
   };
 
-  const renderItem = ({ item }: { item: Message }) => {
+  const renderItemContent = (item: Message) => {
     switch (item.type) {
       case 'user_text':
         return <MessageBubble text={item.text} isUser={true} />;
@@ -120,7 +187,7 @@ export default function MainScreen() {
       case 'ai_response':
         if (item.aiData) {
           return (
-            <AIResponseCard 
+            <AIResponseCard
               condition={item.aiData.condition}
               confidence={item.aiData.confidence}
               steps={item.aiData.steps}
@@ -136,57 +203,66 @@ export default function MainScreen() {
     }
   };
 
-  return (
-    <SafeAreaView style={GlobalStyles.container}>
-      <Header />
-      
-      <KeyboardAvoidingView 
-        style={styles.keyboardView} 
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <FlatList
-          ref={flatListRef}
-          data={messages}
-          keyExtractor={item => item.id}
-          renderItem={renderItem}
-          contentContainerStyle={styles.chatContainer}
-          onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
-          onLayout={() => flatListRef.current?.scrollToEnd({ animated: true })}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={
-            <View style={styles.emptyState}>
-              <Text style={styles.emptyTitle}>Welcome to VISURA</Text>
-              <Text style={styles.emptySubtitle}>
-                Capture or upload an image of the injury to get immediate AI-assisted protocol guidance.
-              </Text>
-            </View>
-          }
-        />
-        
-        <InputBar 
-          onSendImage={handleSendImage} 
-          onSendText={handleSendText} 
-          disabled={isProcessing} 
-        />
-      </KeyboardAvoidingView>
+  const renderItem = ({ item }: { item: Message }) => {
+    return <AnimatedMessage item={item} renderContent={() => renderItemContent(item)} />;
+  };
 
-      <Modal
-        visible={isTreatmentMode}
-        animationType="slide"
-        presentationStyle="pageSheet"
-        onRequestClose={handleCloseTreatment}
-      >
-        {treatmentData && (
-          <TreatmentMode 
-            steps={treatmentData.steps}
-            condition={treatmentData.condition}
-            onClose={handleCloseTreatment}
-            onSaveCase={handleCloseTreatment} // Since we save on analysis, we just close here, or we could redirect to history
-            onUploadImage={handleUploadConfirmationImage}
+  return (
+    <LinearGradient
+      colors={['#FFFFFF', '#F1F5F9']}
+      style={GlobalStyles.container}
+    >
+      <SafeAreaView style={{ flex: 1 }}>
+        <Header />
+
+        <KeyboardAvoidingView
+          style={styles.keyboardView}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          <FlatList
+            ref={flatListRef}
+            data={messages}
+            keyExtractor={item => item.id}
+            renderItem={renderItem}
+            contentContainerStyle={styles.chatContainer}
+            onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+            onLayout={() => flatListRef.current?.scrollToEnd({ animated: true })}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={<AnimatedEmptyState />}
           />
-        )}
-      </Modal>
-    </SafeAreaView>
+
+          <InputBar
+            onSendImage={handleSendImage}
+            onSendText={handleSendText}
+            disabled={isProcessing}
+          />
+        </KeyboardAvoidingView>
+
+        <Modal
+          visible={isTreatmentMode}
+          animationType="slide"
+          presentationStyle="pageSheet"
+          onRequestClose={handleCloseTreatment}
+        >
+          {treatmentData && (
+            <TreatmentMode
+              steps={treatmentData.steps}
+              condition={treatmentData.condition}
+              onClose={handleCloseTreatment}
+              onSaveCase={() => {
+                handleCloseTreatment();
+                setMessages([]);
+              }}
+              onUploadImage={handleUploadConfirmationImage}
+              onResetSession={() => {
+                handleCloseTreatment();
+                setMessages([]);
+              }}
+            />
+          )}
+        </Modal>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
@@ -205,18 +281,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 30,
-    marginTop: 100,
+    marginTop: 80,
   },
-  emptyTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 10,
+  logoContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  emptySubtitle: {
-    fontSize: 15,
-    color: Colors.textMuted,
-    textAlign: 'center',
-    lineHeight: 22,
+  logoImage: {
+    width: 250,
+    height: 250,
+    resizeMode: 'contain',
+    borderRadius: 60, // Smooth out the edges if it's square
+  },
+  logoShadow: {
+    width: 150,
+    height: 10,
+    borderRadius: 50,
+    backgroundColor: 'rgba(0,0,0,0.2)',
+    marginTop: 30,
+    filter: 'blur(4px)', // Optional on some platforms, gives it a soft base shadow
   },
 });

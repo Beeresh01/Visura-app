@@ -10,9 +10,10 @@ interface TreatmentModeProps {
   onClose: () => void;
   onSaveCase: () => void;
   onUploadImage: () => void;
+  onResetSession?: () => void;
 }
 
-export default function TreatmentMode({ steps, condition, onClose, onSaveCase, onUploadImage }: TreatmentModeProps) {
+export default function TreatmentMode({ steps, condition, onClose, onSaveCase, onUploadImage, onResetSession }: TreatmentModeProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [stepDone, setStepDone] = useState(false);
 
@@ -69,9 +70,9 @@ export default function TreatmentMode({ steps, condition, onClose, onSaveCase, o
 
             <TouchableOpacity 
               style={styles.tertiaryButton} 
-              onPress={onClose}
+              onPress={onResetSession || onClose}
             >
-              <Text style={styles.tertiaryButtonText}>Return to Home</Text>
+              <Text style={styles.tertiaryButtonText}>Start New Session</Text>
             </TouchableOpacity>
           </View>
         </View>
