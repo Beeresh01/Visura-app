@@ -9,7 +9,7 @@ import IntelligentLoader from '../components/IntelligentLoader';
 import TreatmentMode from '../components/TreatmentMode';
 import { Colors } from '../constants/Colors';
 import { GlobalStyles } from '../constants/Styles';
-import { analyzeImage, AnalyzeResponse } from '../services/api';
+import { analyzeImage, analyzeQuery, AnalyzeResponse } from '../services/api';
 import { saveCase } from '../services/storage';
 
 type MessageType = 'user_text' | 'user_image' | 'loader' | 'ai_response' | 'system_error';
@@ -73,9 +73,9 @@ const AnimatedEmptyState = () => {
   return (
     <View style={styles.emptyState}>
       <Animated.View style={[styles.logoContainer, { transform: [{ translateY: floatAnim }] }]}>
-        <Image 
-          source={require('../assets/images/visura_logo_3d.png')} 
-          style={styles.logoImage} 
+        <Image
+          source={require('../assets/images/visura_logo_3d.png')}
+          style={styles.logoImage}
         />
         {/* Subtle shadow that reacts to the floating */}
         <Animated.View style={[styles.logoShadow, {
@@ -115,11 +115,16 @@ export default function MainScreen() {
 
     try {
       const response = await analyzeImage(uri);
+      // 🔥 STEP 2: GET RAG STEPS
+      const ragResponse = await analyzeQuery(response.condition);
 
-      setMessages(prev => prev.filter(m => m.type !== 'loader'));
       addMessage({
         type: 'ai_response',
-        aiData: response,
+        aiData: {
+          condition: ragResponse?.condition,
+          confidence: ragResponse?.confidence || 0,
+          steps: ragResponse?.steps || "Error: Could not fetch treatment steps.",
+        },
       });
 
       await saveCase(uri, response);
@@ -135,7 +140,9 @@ export default function MainScreen() {
     }
   };
 
-  const handleSendText = (text: string) => {
+  const handleSendText = async (text: string) => {
+    if (!text.trim()) return;
+
     addMessage({
       type: 'user_text',
       text,
@@ -144,14 +151,30 @@ export default function MainScreen() {
     setIsProcessing(true);
     addMessage({ type: 'loader' });
 
-    setTimeout(() => {
+    try {
+      const ragResponse = await analyzeQuery(text);
+
       setMessages(prev => prev.filter(m => m.type !== 'loader'));
+
+      addMessage({
+        type: 'ai_response',
+        aiData: {
+          condition: ragResponse.condition,
+          confidence: ragResponse.confidence,
+          steps: ragResponse.steps,
+        },
+      });
+
+    } catch (error) {
+      setMessages(prev => prev.filter(m => m.type !== 'loader'));
+
       addMessage({
         type: 'system_error',
-        text: 'Please upload an image of the injury for the AI to analyze properly.',
+        text: 'System busy. Please try again.',
       });
+    } finally {
       setIsProcessing(false);
-    }, 2000);
+    }
   };
 
   const handleStartTreatment = (aiData: AnalyzeResponse) => {

@@ -1,0 +1,87 @@
+================================================================
+  VISURA — Backend & Frontend Run Commands Reference
+================================================================
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                     BACKEND  (FastAPI)                       ║
+╚══════════════════════════════════════════════════════════════╝
+
+Navigate to the testcodes directory before running any backend command:
+  cd testcodes
+
+----------------------------------------------------------------
+STEP 1 — Install Python Dependencies
+----------------------------------------------------------------
+  pip install -r requirements.txt
+
+----------------------------------------------------------------
+STEP 2 — Populate the ChromaDB Vector Database
+         (Run this ONCE before starting the API server)
+----------------------------------------------------------------
+  python insert_chroma.py
+
+----------------------------------------------------------------
+STEP 3 — Start the FastAPI Server (app.py)
+----------------------------------------------------------------
+  python -m uvicorn app:app --host 0.0.0.0 --port 8000
+
+  Options:
+    --reload            Auto-restart on file changes (dev mode)
+    --host 0.0.0.0      Accessible from other devices on the network
+    --port 8000         Change port number if needed
+
+  API will be available at:
+    http://localhost:8000                              → Health check
+    http://localhost:8000/analyze?query=burn blister  → RAG query
+    http://localhost:8000/docs                        → Swagger UI
+
+----------------------------------------------------------------
+STEP 4 — Test the API  (server must be running first)
+----------------------------------------------------------------
+  python test_api.py
+
+----------------------------------------------------------------
+OPTIONAL — Inspect / View the ChromaDB Collection
+----------------------------------------------------------------
+  python view_db.py
+
+
+╔══════════════════════════════════════════════════════════════╗
+║              FRONTEND  (Expo — React Native)                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+Navigate to the project root before running any frontend command:
+  cd ..          (from testcodes)
+  — or —
+  cd nexacore    (from parent)
+
+----------------------------------------------------------------
+STEP 1 — Install Node Dependencies
+----------------------------------------------------------------
+  npm install
+
+----------------------------------------------------------------
+STEP 2 — Start the Expo Dev Server
+----------------------------------------------------------------
+  npx expo start              → Default (LAN mode)
+  npx expo start --tunnel     → Tunnel mode (works across networks)
+  npx expo start --offline    → No network required
+
+  Once the QR code appears, scan it with:
+    • Android  → Expo Go app
+    • iOS      → Camera app (or Expo Go)
+
+----------------------------------------------------------------
+STEP 3 — Run on a Specific Platform
+----------------------------------------------------------------
+  npm run android   → Launch on Android emulator / device
+  npm run ios       → Launch on iOS simulator (macOS only)
+  npm run web       → Open in browser (Expo Web)
+
+----------------------------------------------------------------
+OPTIONAL — Lint the Project
+----------------------------------------------------------------
+  npm run lint
+
+================================================================

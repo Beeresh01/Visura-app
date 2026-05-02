@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Local server URL as requested
-const BASE_URL = 'http://10.0.0.1:5000';
+const BASE_URL = 'http://10.224.201.112:8000';
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -17,7 +17,7 @@ export interface AnalyzeResponse {
 export const analyzeImage = async (imageUri: string, textQuery?: string): Promise<AnalyzeResponse> => {
   try {
     const formData = new FormData();
-    
+
     // The image must have these properties for React Native's FormData to work properly
     const filename = imageUri.split('/').pop() || 'image.jpg';
     const match = /\.(\w+)$/.exec(filename);
@@ -42,7 +42,7 @@ export const analyzeImage = async (imageUri: string, textQuery?: string): Promis
     return response.data;
   } catch (error) {
     console.error('API Error:', error);
-    
+
     // Offline Mock Fallback for testing UI without backend
     console.log('Returning mock response due to network failure');
     return new Promise((resolve) => {
@@ -54,8 +54,28 @@ export const analyzeImage = async (imageUri: string, textQuery?: string): Promis
         });
       }, 3000); // Simulate network delay to show the loader
     });
-    
+
     // Uncomment the following line to throw an error instead of using the mock in production
     // throw new Error('System busy. Please try again.');
+  }
+};
+
+export const analyzeQuery = async (query: string): Promise<AnalyzeResponse | null> => {
+  try {
+    const response = await api.get<AnalyzeResponse>('/analyze', {
+      params: { query },
+    });
+
+    return response.data;
+
+  } catch (error) {
+    console.error('RAG API Error:', error);
+
+    // Optional fallback (for testing)
+    return {
+      condition: query,
+      confidence: 0.5,
+      steps: "1. Keep patient calm.\n2. Provide basic first aid.\n3. Refer to nearest medical center.",
+    };
   }
 };

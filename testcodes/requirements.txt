@@ -1,0 +1,12 @@
+# ─── Web Framework ────────────────────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+
+# ─── Vector Database ──────────────────────────────────────────────────────────
+chromadb
+
+# ─── Embeddings ───────────────────────────────────────────────────────────────
+sentence-transformers
+
+# ─── HTTP Client (used in test_api.py) ────────────────────────────────────────
+requests

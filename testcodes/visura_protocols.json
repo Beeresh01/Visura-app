@@ -1,0 +1,46 @@
+[
+{"id":"burn_1","condition":"Superficial_Burn","steps":"1. Cool with water 20 min.\n2. No ice.\n3. Cover clean cloth.\n4. Pain relief.\n5. Monitor.\n6. Refer if large.","tags":"burn mild superficial"},
+{"id":"burn_2","condition":"Second_Degree_Burn","steps":"1. Cool 20 min.\n2. Do NOT burst blisters.\n3. Remove tight items.\n4. Cover sterile dressing.\n5. Pain relief.\n6. Refer.","tags":"burn blister"},
+{"id":"burn_3","condition":"Third_Degree_Burn","steps":"1. Do NOT cool large burn.\n2. Cover dry dressing.\n3. Keep warm.\n4. Monitor airway.\n5. No substances.\n6. Emergency referral.","tags":"burn severe"},
+{"id":"burn_4","condition":"Circumferential_Burn","steps":"1. Cover loosely.\n2. Monitor circulation.\n3. No tight bandage.\n4. Check breathing.\n5. IV fluids.\n6. Emergency referral.","tags":"burn circumferential"},
+{"id":"burn_5","condition":"Face_Neck_Burn","steps":"1. Give oxygen.\n2. Sit upright.\n3. Monitor airway.\n4. Watch swelling.\n5. No delay.\n6. Emergency referral.","tags":"burn airway"},
+
+{"id":"bleeding_1","condition":"External_Bleeding","steps":"1. Direct pressure.\n2. Do NOT remove cloth.\n3. Elevate limb.\n4. Pack wound.\n5. Tourniquet if severe.\n6. Refer.","tags":"bleeding hemorrhage"},
+{"id":"wound_1","condition":"Laceration_Wound","steps":"1. Pressure 10 min.\n2. Clean water.\n3. Remove debris.\n4. Cover dressing.\n5. Check depth.\n6. Refer if deep.","tags":"cut wound"},
+
+{"id":"fracture_1","condition":"Open_Fracture","steps":"1. Control bleeding.\n2. Do NOT push bone.\n3. Clean water.\n4. Cover sterile.\n5. Immobilize.\n6. Refer.","tags":"fracture open"},
+{"id":"fracture_2","condition":"Closed_Fracture","steps":"1. Do NOT move.\n2. Splint limb.\n3. Check circulation.\n4. Elevate.\n5. Ice cloth.\n6. Refer.","tags":"fracture closed"},
+
+{"id":"trauma_1","condition":"Amputation","steps":"1. Tourniquet.\n2. Cover stump.\n3. Preserve part.\n4. Keep cool.\n5. Treat shock.\n6. Refer.","tags":"amputation limb"},
+{"id":"chest_1","condition":"Chest_Wound","steps":"1. 3-sided dressing.\n2. Oxygen.\n3. Sit upright.\n4. Monitor breathing.\n5. Watch tension.\n6. Refer.","tags":"chest pneumothorax"},
+{"id":"chest_2","condition":"Chest_Trauma","steps":"1. Oxygen.\n2. Check breathing.\n3. Stabilize chest.\n4. Monitor.\n5. No tight binding.\n6. Refer.","tags":"chest injury"},
+
+{"id":"head_1","condition":"Head_Injury","steps":"1. Control bleeding.\n2. Do NOT probe.\n3. Immobilize neck.\n4. Check consciousness.\n5. Check pupils.\n6. Refer.","tags":"head trauma"},
+{"id":"neck_1","condition":"Neck_Injury","steps":"1. Oxygen.\n2. Do NOT compress.\n3. Control bleeding.\n4. Immobilize.\n5. Sit upright.\n6. Refer.","tags":"neck injury"},
+
+{"id":"allergy_1","condition":"Anaphylaxis","steps":"1. Adrenaline IM.\n2. Lay flat.\n3. Oxygen.\n4. Antihistamine.\n5. Repeat if needed.\n6. Refer.","tags":"allergy"},
+{"id":"snake_1","condition":"Snake_Bite","steps":"1. Keep still.\n2. Immobilize limb.\n3. Remove tight items.\n4. No cut/suck.\n5. No ice.\n6. Refer.","tags":"snake bite"},
+{"id":"sting_1","condition":"Insect_Sting","steps":"1. Remove stinger.\n2. Clean wound.\n3. Cold compress.\n4. Antihistamine.\n5. Watch allergy.\n6. Refer if severe.","tags":"sting"},
+
+{"id":"skin_1","condition":"Skin_Rash","steps":"1. Check rash.\n2. Blanch test.\n3. Isolate if infectious.\n4. Antibiotics if severe.\n5. Monitor.\n6. Refer.","tags":"rash"},
+{"id":"shock_1","condition":"Pallor_Shock","steps":"1. Check eyelids.\n2. Check vitals.\n3. Lay flat.\n4. IV fluids.\n5. Find cause.\n6. Refer.","tags":"shock pallor"},
+{"id":"resp_1","condition":"Cyanosis","steps":"1. Oxygen.\n2. Open airway.\n3. Check breathing.\n4. Sit upright.\n5. Find cause.\n6. Refer.","tags":"cyanosis"},
+{"id":"liver_1","condition":"Jaundice","steps":"1. Check symptoms.\n2. Look for fever.\n3. Monitor.\n4. Fluids.\n5. Avoid drugs.\n6. Refer.","tags":"jaundice"},
+{"id":"shock_2","condition":"Diaphoresis","steps":"1. Suspect shock.\n2. Check vitals.\n3. Lay flat.\n4. IV fluids.\n5. Keep warm.\n6. Refer.","tags":"shock sweating"},
+{"id":"fluid_1","condition":"Oedema","steps":"1. Press test.\n2. Check swelling.\n3. Assess cause.\n4. Monitor breathing.\n5. Elevate.\n6. Refer.","tags":"edema"},
+
+{"id":"neuro_1","condition":"Seizure","steps":"1. Protect patient.\n2. Side position.\n3. Do NOT restrain.\n4. Time seizure.\n5. Give diazepam.\n6. Refer.","tags":"seizure"},
+{"id":"neuro_2","condition":"Unconscious","steps":"1. Open airway.\n2. Check breathing.\n3. Recovery position.\n4. Check glucose.\n5. Monitor.\n6. Refer.","tags":"unconscious"},
+{"id":"neuro_3","condition":"Abnormal_Pupils","steps":"1. Check pupils.\n2. Assess brain injury.\n3. Give naloxone.\n4. Monitor.\n5. Oxygen.\n6. Refer.","tags":"pupils"},
+
+{"id":"spine_1","condition":"Spinal_Injury","steps":"1. Do NOT move.\n2. Immobilize spine.\n3. Collar.\n4. Log roll.\n5. Check limbs.\n6. Refer.","tags":"spine"},
+{"id":"resp_2","condition":"Respiratory_Distress","steps":"1. Oxygen.\n2. Sit upright.\n3. Check breathing.\n4. Give inhaler.\n5. Monitor.\n6. Refer.","tags":"breathing"},
+{"id":"cardio_1","condition":"JVD","steps":"1. Sit upright.\n2. Oxygen.\n3. Check cause.\n4. Monitor.\n5. Support.\n6. Refer.","tags":"neck veins"},
+{"id":"airway_1","condition":"Stridor","steps":"1. Oxygen.\n2. Sit upright.\n3. Stay calm.\n4. Identify cause.\n5. Monitor airway.\n6. Refer.","tags":"airway"},
+{"id":"airway_2","condition":"Choking","steps":"1. Back blows.\n2. Abdominal thrust.\n3. CPR if unconscious.\n4. Remove object.\n5. Infant chest thrust.\n6. Refer.","tags":"choking"},
+
+{"id":"obg_1","condition":"Obstetric_Emergency","steps":"1. Position patient.\n2. Control bleeding.\n3. Support delivery.\n4. IV access.\n5. Monitor.\n6. Refer.","tags":"pregnancy"},
+{"id":"neo_1","condition":"Neonatal_Distress","steps":"1. Dry baby.\n2. Warm.\n3. Clear airway.\n4. Ventilate.\n5. CPR if needed.\n6. Refer.","tags":"newborn"},
+{"id":"nutrition_1","condition":"Malnutrition","steps":"1. Check weight.\n2. Give glucose.\n3. Feed RUTF.\n4. Treat infection.\n5. Keep warm.\n6. Refer.","tags":"malnutrition"},
+{"id":"eye_1","condition":"Eye_Injury","steps":"1. Do NOT rub.\n2. Wash eye.\n3. Cover loosely.\n4. No drops.\n5. Protect.\n6. Refer.","tags":"eye injury"}
+]
